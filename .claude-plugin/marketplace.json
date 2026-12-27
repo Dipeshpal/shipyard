@@ -4,15 +4,15 @@
     "name": "Dipesh Paul"
   },
   "metadata": {
-    "description": "Three agent skills for software delivery in one plugin: plan, browser control, memory.",
-    "version": "4.0.0"
+    "description": "Four agent skills for software delivery in one plugin: plan, browser control, memory, Claude-Codex chat.",
+    "version": "4.1.0"
   },
   "plugins": [
     {
       "name": "shipyard",
       "source": "./plugins/shipyard",
-      "description": "One install, three skills for software delivery: plan the work (shipyard-task-planner), drive a real browser (shipyard-browser-control), and keep a memory the agent writes itself (shipyard-memories). Works in Claude Code, Codex and any agent that reads SKILL.md.",
-      "version": "4.0.0",
+      "description": "One install, four skills for software delivery: plan the work (shipyard-task-planner), drive a real browser (shipyard-browser-control), keep a memory the agent writes itself (shipyard-memories), and let Claude Code and Codex talk to each other (shipyard-talk-to-codex-and-claude). Works in Claude Code, Codex and any agent that reads SKILL.md.",
+      "version": "4.1.0",
       "category": "development",
       "keywords": [
         "workflow",
@@ -23,7 +23,9 @@
         "playwright",
         "automation",
         "memory",
-        "recall"
+        "recall",
+        "codex",
+        "multi-agent"
       ]
     },
     {
