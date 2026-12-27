@@ -530,7 +530,7 @@ do_package() {
     else python3 -c 'import shutil,sys; shutil.make_archive(sys.argv[1], "zip", sys.argv[2], sys.argv[3])' "$out/$n" "$stage" "$n"; fi
     echo "packaged $n -> $out/$n.zip"
   done
-  echo "Upload in Claude.ai: Settings > Capabilities > Skills. Skills that run local programs (shipyard-browser-control) don't work in Claude.ai's sandbox."
+  echo "Upload in Claude.ai: Settings > Capabilities > Skills. Skills that run local programs (shipyard-browser-control, shipyard-talk-to-codex-and-claude) don't work in Claude.ai's sandbox."
 }
 
 case $action in

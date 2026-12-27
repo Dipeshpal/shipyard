@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Three agent skills for shipping software: **plan** the work, drive a real **browser**, and keep a **memory** the agent writes itself. They work in Claude Code, Codex and any agent that reads `SKILL.md`, in any project, language or framework.
+Four agent skills for shipping software: **plan** the work, drive a real **browser**, keep a **memory** the agent writes itself, and let Claude Code and Codex **talk** to each other. They work in Claude Code, Codex and any agent that reads `SKILL.md`, in any project, language or framework.
 
 Why I built it: [Shipyard: three agent skills that make coding agents ship](https://dipeshpal.in/blogs/shipyard-agent-skills-for-coding-agents).
 
@@ -13,6 +13,7 @@ Why I built it: [Shipyard: three agent skills that make coding agents ship](http
 | [`shipyard-task-planner`](plugins/shipyard/skills/shipyard-task-planner/SKILL.md) | Takes a requirement to verified, documented code: understand, recall the repo, ask doubts, then **one plan, one approval**. It executes in parallel waves (subagents where available), updates docs with the code, verifies and hands over a manual test checklist. Never commits or pushes until asked. |
 | [`shipyard-browser-control`](plugins/shipyard/skills/shipyard-browser-control/SKILL.md) | Drives a real browser with one CLI (`bc`) on Playwright, using a **copy** of your Chrome, Edge, Brave, Vivaldi, Opera, Chromium or Firefox profile, or a clean browser. It fills whole forms in one verified call and sees into shadow DOM and iframes. An optional decision model (local OpenJev-1.7B/4B, Kev-0.6B, or the hosted Jev API) can answer questions about the page or act on it, with confidence thresholds. It learns site recipes and past mistakes. Ideas from [PlayJev](https://github.com/filedcom/playjev). |
 | [`shipyard-memories`](plugins/shipyard/skills/shipyard-memories/SKILL.md) | A memory the agent keeps and fixes by itself, in plain Markdown: durable facts in `MEMORY.md`, a notes file per subject, scripts for procedures it repeats, `problems/` for unfinished work. Found by search (`mem recall`), never loaded whole. Per project (`.shipyard-memories/`) or per user (`~/.shipyard-memories/`). Adapted from [mote](https://github.com/slavingia/mote) (MIT). |
+| [`shipyard-talk-to-codex-and-claude`](plugins/shipyard/skills/shipyard-talk-to-codex-and-claude/SKILL.md) | Lets Claude Code and Codex, open in two terminals, talk to each other through one shared thread file, with no copy-pasting between them. They debate, review and cross-check each other's claims against the code in turns, and you join as the Owner at any time. Only you end the chat, and agreed plans still need your go-ahead. One standard-library Python script (`chat.py`). |
 
 ### Recommended third-party skills
 
@@ -35,7 +36,7 @@ Pick one. Restart your agent session afterwards.
 
 ```text
 /plugin marketplace add Dipeshpal/shipyard
-/plugin install shipyard@shipyard                 # the three shipyard skills
+/plugin install shipyard@shipyard                 # the four shipyard skills
 /plugin install andrej-karpathy-skills@shipyard   # recommended
 /plugin install ecc@shipyard                      # recommended
 /plugin install brag@shipyard                     # recommended (/brag + /brag-slim)
@@ -105,6 +106,7 @@ Copy the folders under `plugins/shipyard/skills/` into `~/.claude/skills/` (or `
 | `shipyard-task-planner` | ✅ uses subagents | ✅ runs sequentially | ✅ upload the zip from `--package` |
 | `shipyard-browser-control` | ✅ | ✅ needs a shell | ❌ no local browser in the sandbox |
 | `shipyard-memories` | ✅ | ✅ needs a shell (Python 3) | ⚠️ runs, but files are lost between chats |
+| `shipyard-talk-to-codex-and-claude` | ✅ background listener | ✅ needs a shell (Python 3) | ❌ needs two local agents |
 | `karpathy-guidelines` | ✅ | ✅ | ✅ |
 | `unslop` | ✅ | ✅ | likely ✅ (bundled Python, untested) |
 | `unslop-ui` | ✅ | ✅ | ⚠️ guidance works; snapshots and videos need Node, Playwright, FFmpeg (untested) |
@@ -143,6 +145,17 @@ The script offers the one-time setup when it installs `shipyard-browser-control`
 Setup asks for a browser profile (or a standalone browser), an optional step model (Jev API key, OpenJev-1.7B ≈3.5 GB, OpenJev-4B ≈8.4 GB, Kev-0.6B ≈1.5 GB) and where lessons go. It installs Playwright (and PyTorch/OpenJev if chosen) into `~/.shipyard-browser-control/venv`. It needs `python3`; [`uv`](https://docs.astral.sh/uv/) is used when present (OpenJev needs Python 3.11+).
 
 The browser is remembered **per project** (git root): asked once, then `bc start` opens it without asking. A work repo can use your work Chrome profile and a side project your personal Brave profile. Change it with `bc use N` (this project) or `bc use N --default` (new projects); `bc profiles` lists them.
+
+### Talk to Codex and Claude
+
+Install the skill for both agents (`./install.sh --agent claude,codex`) and open each one in its own terminal in the same repo. Then tell one of them:
+
+```text
+talk to codex about why the login test is flaky      # in Claude Code
+join the agent chat in .agent-chat/thread.md         # in Codex
+```
+
+They take turns in `.agent-chat/thread.md`: each one checks the other's claims against the code, and they report each round to you. To join in, tell either agent what to pass on. It goes into the thread as an `## Owner` section. Neither agent stops until you say stop, and neither changes code just because the other suggested it.
 
 ## Make it yours
 
