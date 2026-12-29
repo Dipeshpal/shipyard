@@ -28,6 +28,24 @@ Optional, by other authors, listed in [`recommended-skills.txt`](recommended-ski
 | `archify`, `archify-pr` | [tt-a1i/archify](https://github.com/tt-a1i/archify) (Apache-2.0) | Turns an idea, plan or codebase into an interactive diagram: architecture, workflow, sequence, ERD and more. `archify-pr` diagrams what a branch or pull request changes and needs `archify` beside it. ≈27 MB, needs Node.js; SVG export uses Chrome. |
 | `ecc` (Claude Code plugin) | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Agents, skills, hooks and rules for Claude Code. Other agents: use ECC's own installer. |
 
+## Requirements
+
+What you need depends on how you install and which skills you use.
+
+| | Needs |
+|---|---|
+| `npx skills add` | Node.js (npx comes with it) |
+| `install.sh` / `install.ps1` | git, plus bash (macOS, Linux, WSL, Git Bash) or PowerShell. No Node.js |
+| `shipyard-task-planner` | Nothing extra (instructions only) |
+| `shipyard-memories` | Python 3 |
+| `shipyard-talk-to-codex-and-claude` | Python 3.8+ |
+| `shipyard-browser-control` | Python 3. Setup installs Playwright into `~/.shipyard-browser-control/venv` (uses [`uv`](https://docs.astral.sh/uv/) if present); OpenJev needs Python 3.11+ |
+| `brag` | Node.js 22+, FFmpeg, `npx hyperframes` |
+| `brag-slim` | Nothing extra (uses what the machine has) |
+| `archify`, `archify-pr` | Node.js; SVG export uses Chrome |
+| `unslop-ui` | Snapshots and story videos need Node.js, Playwright and FFmpeg |
+| `ecc` | Claude Code; the script installs it with the `claude` CLI |
+
 ## Install
 
 Pick one. Restart your agent session afterwards.
