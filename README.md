@@ -50,7 +50,86 @@ Update with `/plugin marketplace update shipyard`. `unslop`, `archify` and `arch
 ```bash
 npx skills add Dipeshpal/shipyard                                # pick skills and agents
 npx skills add Dipeshpal/shipyard --skill shipyard-task-planner  # one skill
+npx skills add Dipeshpal/shipyard --bypass-audit                 # skip the skills.sh security audit checks
 ```
+
+`--bypass-audit` skips skills.sh's security audit checks for this install. Use it only for a source you trust, such as this repo, and review the skills afterwards: they run with full agent permissions.
+
+<details>
+<summary>Sample install log (Windows PowerShell, <code>--bypass-audit</code>)</summary>
+
+```text
+PS C:\Users\<username>> npx skills add Dipeshpal/shipyard  --bypass-audit
+
+███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
+██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
+███████╗█████╔╝ ██║██║     ██║     ███████╗
+╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
+███████║██║  ██╗██║███████╗███████╗███████║
+╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
+
+┌   skills
+│
+◇  Source: https://github.com/Dipeshpal/shipyard.git
+│
+◇  Repository cloned
+│
+◇  Found 5 skills
+◇  Select skills to install
+│  shipyard-browser-control, shipyard-memories, shipyard-recommended, shipyard-talk-to-codex-and-claude, shipyard-task-planner
+│
+◇  Detected 5 agents: Antigravity, Claude Code, Codex, Gemini CLI, Kode
+│
+◇  Installation scope
+│  Global
+◇  Which agents do you want to install to?
+│  Universal (49) + Antigravity, Claude Code, Kode
+│
+◇  Installation method
+│  Symlink (Recommended)
+│
+◇  Installation Summary
+│    ~\.agents\skills
+│      shipyard-browser-control
+│        overwrites (19): Amp, Cline, Codex +16 more
+│
+│      shipyard-memories
+│        overwrites (19): Amp, Cline, Codex +16 more
+│
+│      shipyard-recommended
+│        overwrites (19): Amp, Cline, Codex +16 more
+│
+│      shipyard-talk-to-codex-and-claude
+│        overwrites (19): Amp, Cline, Codex +16 more
+│
+│      shipyard-task-planner
+│        overwrites (19): Amp, Cline, Codex +16 more
+│
+│    universal (16): Amp, Cline, Codex +13 more
+│    symlink: Antigravity, Claude Code, Kode
+│
+◇  Proceed with installation? (5 existing skills will be overwritten)
+│  Yes
+│
+◇  Installation complete
+│
+◆  Installed 5 skills
+│    ~\.agents\skills
+│      ✓ shipyard-browser-control
+│      ✓ shipyard-memories
+│      ✓ shipyard-recommended
+│      ✓ shipyard-talk-to-codex-and-claude
+│      ✓ shipyard-task-planner
+│
+│    universal (16): Amp, Cline, Codex +13 more
+│    symlinked: Antigravity, Claude Code, Kode
+│
+└  Done! Review skills before use; they run with full agent permissions.
+
+PS C:\Users\<username>>
+```
+
+</details>
 
 skills.sh only installs skills stored in this repo. For the recommended ones, also tick **`shipyard-recommended`**, then ask your agent to *"install the shipyard recommended skills"*. It asks which ones you want and runs the script below for the agents and scope where shipyard went.
 
